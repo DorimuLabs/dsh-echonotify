@@ -1,0 +1,60 @@
+{
+  "name": "dsh-echonotify",
+  "version": "0.1.0",
+  "description": "Get notified when DeepSeek Harness finishes a task or needs your input. Reply through EchoNotify (Echo酱).",
+  "author": "Dorimu Labs",
+  "homepage": "https://github.com/DorimuLabs/dsh-echonotify#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DorimuLabs/dsh-echonotify.git"
+  },
+  "keywords": ["dsh-plugin", "deepseek-harness", "echonotify", "notifications", "mcp", "webhook"],
+  "icon": "./icon.png",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./client": "./client.js",
+    "./locale/*": "./locale/*",
+    "./icon": "./icon.png",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "client.js",
+    "icon.png",
+    "locale",
+    "cordis.patch.yml"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": "^0.3.0-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-api-remotes"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "^0.3.0-rc.2"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.20.0",
+    "@modelcontextprotocol/client": "^2.2.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.2"
+  }
+}
